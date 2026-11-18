@@ -38,7 +38,7 @@ export default async function AvailabilityAdmin() {
         </form>
         <ul className="mt-5 grid gap-2">
           {blocks.map((b) => (
-            <li key={b.id} className="flex flex-wrap items-center justify-between gap-3 rounded-[3px] border border-[color:var(--line-soft)] px-3 py-2 text-[13.5px]">
+            <li key={b.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[color:var(--line-soft)] px-3 py-2 text-[13.5px]">
               <span><span className="font-medium">{getRoom(b.room_slug)?.shortName ?? b.room_slug}</span> <span className="text-charcoal-soft">{shortDate(b.start_date)} to {shortDate(b.end_date)}, {b.units >= 50 ? "all rooms" : `${b.units} room${b.units === 1 ? "" : "s"}`}{b.reason ? `, ${b.reason}` : ""}</span></span>
               <form action={removeBlock}><input type="hidden" name="id" value={b.id} /><button className={adminBtnOutline}>Reopen</button></form>
             </li>
@@ -63,7 +63,7 @@ export default async function AvailabilityAdmin() {
         </form>
         <ul className="mt-5 grid gap-2">
           {feeds.map((f) => (
-            <li key={f.id} className="flex flex-wrap items-center justify-between gap-3 rounded-[3px] border border-[color:var(--line-soft)] px-3 py-2 text-[13.5px]">
+            <li key={f.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[color:var(--line-soft)] px-3 py-2 text-[13.5px]">
               <span className="min-w-0">
                 <span className="font-medium">{getRoom(f.room_slug)?.shortName ?? f.room_slug}</span> <span className="text-charcoal-soft">from {f.name}</span>
                 <span className={`block text-[12.5px] ${f.last_error ? "text-[#7A2E24]" : "text-charcoal-mute"}`}>
@@ -84,7 +84,7 @@ export default async function AvailabilityAdmin() {
         <p className="mb-4 max-w-[75ch] text-[14px] text-charcoal-soft">Give these private links to Booking.com, Airbnb or a channel manager so website bookings and closures block those channels too. Each link covers one room type and shares no guest details.</p>
         <ul className="grid gap-2">
           {ROOMS.map((r) => (
-            <li key={r.slug} className="grid gap-1 rounded-[3px] border border-[color:var(--line-soft)] px-3 py-2 text-[13px] sm:grid-cols-[260px_1fr] sm:items-center">
+            <li key={r.slug} className="grid gap-1 rounded-lg border border-[color:var(--line-soft)] px-3 py-2 text-[13px] sm:grid-cols-[260px_1fr] sm:items-center">
               <span className="font-medium text-charcoal">{r.shortName}</span>
               <input readOnly value={exportUrl(r.slug)} aria-label={`Calendar export link for ${r.shortName}`} className={`${adminInput} font-mono text-[12px]`} />
             </li>

@@ -26,7 +26,7 @@ export function PageTitle({ title, children }: { title: string; children?: React
 
 export function Panel({ title, children, action }: { title?: string; children: React.ReactNode; action?: React.ReactNode }) {
   return (
-    <section className="min-w-0 rounded-[6px] border border-[color:var(--line)] bg-white">
+    <section className="min-w-0 rounded-2xl border border-[color:var(--line)] bg-white shadow-soft">
       {title && (
         <div className="flex items-center justify-between gap-3 border-b border-[color:var(--line-soft)] px-5 py-3.5">
           <h2 className="text-[15px] font-semibold text-charcoal">{title}</h2>
@@ -42,11 +42,11 @@ export function Empty({ children }: { children: React.ReactNode }) {
   return <p className="py-6 text-center text-[14px] text-charcoal-mute">{children}</p>;
 }
 
-export const adminBtn = "inline-flex items-center justify-center gap-2 rounded-[3px] px-3.5 py-2 text-[13.5px] font-medium transition-colors min-h-[38px]";
+export const adminBtn = "inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-[13.5px] font-medium transition-colors min-h-[38px]";
 export const adminBtnPrimary = `${adminBtn} bg-forest text-ivory hover:bg-forest-deep`;
-export const adminBtnOutline = `${adminBtn} border border-[color:var(--line)] bg-white text-charcoal hover:border-forest hover:text-forest`;
+export const adminBtnOutline = `${adminBtn} border border-[color:var(--line)] bg-white text-charcoal hover:border-forest/40 hover:bg-[#F6F7F5] hover:text-forest`;
 export const adminBtnDanger = `${adminBtn} border border-[#9B3B2E]/40 bg-white text-[#7A2E24] hover:bg-[#9B3B2E] hover:text-white`;
-export const adminInput = "w-full rounded-[3px] border border-[color:var(--line)] bg-white px-3 py-2 text-[14px] text-charcoal focus:border-forest min-h-[38px]";
+export const adminInput = "w-full rounded-lg border border-[color:var(--line)] bg-white px-3 py-2 text-[14px] text-charcoal transition-colors focus:border-forest/50 focus:ring-4 focus:ring-forest/5 min-h-[38px]";
 export const adminLabel = "mb-1 block text-[12.5px] font-medium text-charcoal-soft";
 
 export function LinkButton({ href, children, primary = false }: { href: string; children: React.ReactNode; primary?: boolean }) {
@@ -94,14 +94,14 @@ export function StatCard({ label, value, hint, href, tone = "plain", delta, chil
       {children}
     </>
   );
-  const cls = `block h-full rounded-[6px] border p-4 transition-colors ${tone === "attention" ? "border-[#E9C46A] bg-[#FBF3DF]" : "border-[color:var(--line)] bg-white"}`;
-  return href ? <Link href={href} className={`${cls} hover:border-forest`}>{body}</Link> : <div className={cls}>{body}</div>;
+  const cls = `block h-full rounded-2xl border p-4 transition-colors ${tone === "attention" ? "border-[#F1E2B8] bg-[#FFFBF0] shadow-soft" : "border-[color:var(--line)] bg-white shadow-soft"}`;
+  return href ? <Link href={href} className={`${cls} hover:border-forest/30 hover:shadow-lift`}>{body}</Link> : <div className={cls}>{body}</div>;
 }
 
 /** A panel for charts: title, optional figure on the right, then the chart. */
 export function ChartPanel({ title, subtitle, figure, children }: { title: string; subtitle?: string; figure?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <section className="min-w-0 rounded-[6px] border border-[color:var(--line)] bg-white p-5">
+    <section className="min-w-0 rounded-2xl border border-[color:var(--line)] bg-white shadow-soft p-5">
       <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-[15px] font-semibold text-charcoal">{title}</h2>

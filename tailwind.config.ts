@@ -19,6 +19,10 @@ const config: Config = {
         display: ["var(--font-display)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
+      boxShadow: {
+        soft: "0 1px 2px rgba(16, 24, 20, 0.03), 0 4px 18px rgba(16, 24, 20, 0.04)",
+        lift: "0 2px 4px rgba(16, 24, 20, 0.04), 0 10px 28px rgba(16, 24, 20, 0.07)",
+      },
       maxWidth: { site: "1440px" },
       letterSpacing: { snug: "-0.015em" },
       transitionTimingFunction: { out: "cubic-bezier(0.22, 1, 0.36, 1)" },

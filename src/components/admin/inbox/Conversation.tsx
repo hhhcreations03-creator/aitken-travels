@@ -42,7 +42,7 @@ function Body({ text }: { text: string }) {
 export function Conversation({ thread, messages }: { thread: Thread; messages: Message[] }) {
   if (!messages.length) {
     return (
-      <p className="rounded-[3px] border border-dashed border-[color:var(--line)] px-4 py-6 text-center text-[14px] text-charcoal-mute">
+      <p className="rounded-lg border border-dashed border-[color:var(--line)] px-4 py-6 text-center text-[14px] text-charcoal-mute">
         No messages yet. {thread.kind === "booking" ? "Emails about this booking, and the guest's replies, will appear here." : ""}
       </p>
     );
@@ -54,10 +54,10 @@ export function Conversation({ thread, messages }: { thread: Thread; messages: M
           m.direction === "in"
             ? "mr-6 border-[color:var(--line)] bg-white sm:mr-16"
             : m.direction === "out"
-              ? `ml-6 sm:ml-16 ${m.automatic ? "border-[color:var(--line-soft)] bg-[#F7F5F0] text-charcoal-soft" : "border-forest/20 bg-[#EEF3EF]"}`
+              ? `ml-6 sm:ml-16 ${m.automatic ? "border-[color:var(--line-soft)] bg-[#FAFAF9] text-charcoal-soft" : "border-forest/20 bg-[#EEF3EF]"}`
               : "mx-2 border-[#E9C46A]/60 bg-[#FBF3DF] sm:mx-10";
         return (
-          <li key={m.id} className={`rounded-[4px] border px-4 py-3 ${tone}`}>
+          <li key={m.id} className={`rounded-lg border px-4 py-3 ${tone}`}>
             <p className="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 text-[12.5px] text-charcoal-mute">
               <span className="font-medium text-charcoal">{who(m, thread.guest_name)}</span>
               <span>{dateTime(m.at)}</span>

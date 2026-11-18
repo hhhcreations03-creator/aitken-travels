@@ -40,7 +40,7 @@ export default async function BookingsPage({ searchParams }: { searchParams: Rec
       <nav aria-label="Filter by status" className="mb-4 flex flex-wrap gap-1.5">
         {tabs.map((t) => (
           <Link key={t.v} href={qs({ status: t.v, page: 1 })} aria-current={(filter.status ?? "") === t.v ? "true" : undefined}
-            className={`rounded-full border px-3 py-1 text-[13px] ${(filter.status ?? "") === t.v ? "border-forest bg-forest text-ivory" : "border-[color:var(--line)] bg-white text-charcoal-soft hover:border-forest"}`}>
+            className={`rounded-full border px-3 py-1 text-[13px] ${(filter.status ?? "") === t.v ? "border-forest/15 bg-[#EEF3EF] font-medium text-forest" : "border-[color:var(--line)] bg-white text-charcoal-soft hover:border-forest"}`}>
             {t.l}
           </Link>
         ))}
@@ -52,7 +52,7 @@ export default async function BookingsPage({ searchParams }: { searchParams: Rec
         </p>
       )}
 
-      <details className="group mb-6 rounded-[4px] border border-[color:var(--line)] bg-white md:hidden" open={Boolean(filter.q || filter.from || filter.to)}>
+      <details className="group mb-6 rounded-2xl border border-[color:var(--line)] bg-white shadow-soft md:hidden" open={Boolean(filter.q || filter.from || filter.to)}>
         <summary className="flex min-h-[44px] cursor-pointer items-center justify-between px-4 text-[14px] font-medium text-charcoal">
           Search and filter
           <span aria-hidden="true" className="text-charcoal-mute transition-transform group-open:rotate-180">⌄</span>
@@ -61,14 +61,14 @@ export default async function BookingsPage({ searchParams }: { searchParams: Rec
           <Filters filter={filter} idPrefix="m-" />
         </div>
       </details>
-      <div className="mb-6 hidden rounded-[4px] border border-[color:var(--line)] bg-white p-4 md:block">
+      <div className="mb-6 hidden rounded-2xl border border-[color:var(--line)] bg-white shadow-soft p-4 md:block">
         <Filters filter={filter} idPrefix="d-" />
       </div>
 
       {rows.length > 0 && (
         <ul className="grid gap-3 md:hidden">
           {rows.map((b) => (
-            <li key={b.id} className="rounded-[4px] border border-[color:var(--line)] bg-white p-4">
+            <li key={b.id} className="rounded-2xl border border-[color:var(--line)] bg-white shadow-soft p-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <Link href={`/admin/bookings/${b.id}`} className="block truncate text-[15px] font-medium text-charcoal underline-offset-2 hover:underline">{b.guest_name}</Link>
@@ -97,10 +97,10 @@ export default async function BookingsPage({ searchParams }: { searchParams: Rec
         </ul>
       )}
 
-      <div className={`relative overflow-x-auto rounded-[4px] border border-[color:var(--line)] bg-white ${rows.length ? "hidden md:block" : ""}`}>
+      <div className={`relative overflow-x-auto rounded-2xl border border-[color:var(--line)] bg-white shadow-soft ${rows.length ? "hidden md:block" : ""}`}>
         {rows.length ? (
           <table className="w-full min-w-[980px] text-left text-[13.5px]">
-            <thead className="border-b border-[color:var(--line)] bg-[#FAF8F4] text-[12.5px] text-charcoal-soft">
+            <thead className="border-b border-[color:var(--line)] bg-[#FAFAF9] text-[12.5px] text-charcoal-soft">
               <tr>
                 <th scope="col" className="px-4 py-2.5 font-medium">Reference</th>
                 <th scope="col" className="px-4 py-2.5 font-medium">Guest</th>
@@ -115,7 +115,7 @@ export default async function BookingsPage({ searchParams }: { searchParams: Rec
             </thead>
             <tbody>
               {rows.map((b) => (
-                <tr key={b.id} className="border-b border-[color:var(--line-soft)] last:border-0 hover:bg-ivory/60">
+                <tr key={b.id} className="border-b border-[color:var(--line-soft)] last:border-0 hover:bg-[#FAFAF9]">
                   <td className="px-4 py-3"><Link href={`/admin/bookings/${b.id}`} className="font-medium text-forest underline-offset-2 hover:underline">{b.ref}</Link></td>
                   <td className="px-4 py-3"><Link href={`/admin/bookings/${b.id}`} className="text-charcoal underline-offset-2 hover:underline">{b.guest_name}</Link><span className="block text-[12.5px] text-charcoal-mute">{b.source}</span></td>
                   <td className="px-4 py-3">{getRoom(b.room_slug)?.shortName ?? b.room_slug}{b.rooms > 1 ? ` x${b.rooms}` : ""}</td>

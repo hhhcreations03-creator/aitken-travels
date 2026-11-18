@@ -43,18 +43,18 @@ export default async function InboxPage({ searchParams }: { searchParams: Record
       <nav aria-label="Inbox views" className="mb-3 flex flex-wrap gap-1.5">
         {VIEWS.map((t) => (
           <Link key={t.v} href={qs({ view: t.v, page: undefined, q: undefined })} aria-current={!q && view === t.v ? "true" : undefined}
-            className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] ${!q && view === t.v ? "border-forest bg-forest text-ivory" : "border-[color:var(--line)] bg-white text-charcoal-soft hover:border-forest"}`}>
+            className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] ${!q && view === t.v ? "border-forest/15 bg-[#EEF3EF] font-medium text-forest" : "border-[color:var(--line)] bg-white text-charcoal-soft hover:border-forest"}`}>
             {t.l}
-            {t.v === "needs_reply" && counts.needsReply > 0 && <span className={`rounded-full px-1.5 text-[11.5px] font-semibold ${!q && view === t.v ? "bg-ivory text-forest" : "bg-[#E9C46A] text-forest-deep"}`}>{counts.needsReply}</span>}
+            {t.v === "needs_reply" && counts.needsReply > 0 && <span className={`rounded-full px-1.5 text-[11.5px] font-semibold ${!q && view === t.v ? "bg-white text-forest" : "bg-[#F6E7B8] text-forest-deep"}`}>{counts.needsReply}</span>}
           </Link>
         ))}
       </nav>
 
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <nav aria-label="Filter by type" className="flex flex-wrap gap-1.5 text-[12.5px]">
-          <Link href={qs({ kind: undefined, page: undefined })} className={`rounded-[3px] border px-2.5 py-1 ${!kind ? "border-forest text-forest" : "border-[color:var(--line)] text-charcoal-soft"}`}>All types</Link>
+          <Link href={qs({ kind: undefined, page: undefined })} className={`rounded-lg border px-2.5 py-1 ${!kind ? "border-forest text-forest" : "border-[color:var(--line)] text-charcoal-soft"}`}>All types</Link>
           {Object.entries(KIND_LABELS).map(([k, l]) => (
-            <Link key={k} href={qs({ kind: k, page: undefined })} className={`rounded-[3px] border px-2.5 py-1 ${kind === k ? "border-forest text-forest" : "border-[color:var(--line)] text-charcoal-soft"}`}>{l}</Link>
+            <Link key={k} href={qs({ kind: k, page: undefined })} className={`rounded-lg border px-2.5 py-1 ${kind === k ? "border-forest text-forest" : "border-[color:var(--line)] text-charcoal-soft"}`}>{l}</Link>
           ))}
         </nav>
         <form role="search" className="ml-auto flex w-full gap-2 sm:w-auto">
@@ -67,12 +67,12 @@ export default async function InboxPage({ searchParams }: { searchParams: Record
 
       {q && <p className="mb-3 text-[13.5px] text-charcoal-soft">Results for &ldquo;{q}&rdquo; across all conversations. <Link href={qs({ q: undefined })} className="text-forest underline">Clear search</Link></p>}
 
-      <div className="overflow-hidden rounded-[4px] border border-[color:var(--line)] bg-white">
+      <div className="overflow-hidden rounded-2xl border border-[color:var(--line)] bg-white shadow-soft">
         {rows.length ? (
           <ul>
             {rows.map((t) => (
               <li key={t.id} className="border-b border-[color:var(--line-soft)] last:border-0">
-                <Link href={`/admin/inbox/${t.id}`} className={`grid gap-1 px-4 py-3.5 hover:bg-ivory/60 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-4 ${t.unread ? "bg-[#FBF8F1]" : ""}`}>
+                <Link href={`/admin/inbox/${t.id}`} className={`grid gap-1 px-4 py-3.5 hover:bg-[#FAFAF9] sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-4 ${t.unread ? "bg-[#F7FAF8]" : ""}`}>
                   <span className="min-w-0">
                     <span className="flex flex-wrap items-center gap-2">
                       {t.unread && <span className="h-2 w-2 rounded-full bg-forest" aria-label="Unread" />}

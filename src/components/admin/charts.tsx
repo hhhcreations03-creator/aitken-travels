@@ -185,7 +185,7 @@ export function Donut({ items, format, caption, centre }: { items: Array<{ label
       </svg>
       <ul className="min-w-[12rem] flex-1 space-y-1.5 text-[13px]">
         {items.map((it, i) => (
-          <li key={it.label} className={`flex items-center justify-between gap-3 rounded-[3px] px-1.5 py-0.5 ${hover === i ? "bg-ivory" : ""}`} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
+          <li key={it.label} className={`flex items-center justify-between gap-3 rounded-lg px-1.5 py-0.5 ${hover === i ? "bg-[#F7F7F5]" : ""}`} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
             <span className="flex min-w-0 items-center gap-2">
               <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: CHART_COLORS[i % CHART_COLORS.length] }} />
               <span className="truncate text-charcoal">{it.label}</span>
@@ -202,7 +202,7 @@ export function Donut({ items, format, caption, centre }: { items: Array<{ label
 export function Meter({ value, label }: { value: number; label: string }) {
   const pct = Math.max(0, Math.min(1, value));
   return (
-    <div role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct * 100)} aria-label={label} className="h-1.5 w-full overflow-hidden rounded-full bg-[#EFEBE2]">
+    <div role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct * 100)} aria-label={label} className="h-1.5 w-full overflow-hidden rounded-full bg-[#F1F1EE]">
       <div className="h-full rounded-full bg-forest" style={{ width: `${pct * 100}%` }} />
     </div>
   );

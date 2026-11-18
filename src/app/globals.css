@@ -144,3 +144,11 @@ body::after {
 @media (max-width: 1023px) {
   body.has-dock .site-footer { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
 }
+
+/* Admin: a clean white workspace. Softer hairlines, and no paper grain. */
+.admin-shell {
+  --line: rgba(42, 42, 40, 0.09);
+  --line-soft: rgba(42, 42, 40, 0.055);
+}
+html:has(.admin-shell), body:has(.admin-shell) { background: #fff; }
+body:has(.admin-shell)::after { display: none; }

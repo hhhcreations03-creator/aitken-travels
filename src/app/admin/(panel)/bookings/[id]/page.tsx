@@ -77,7 +77,7 @@ export default async function BookingDetail({ params, searchParams }: { params: 
             </div>
           </Panel>
 
-          <details open={searchParams.edit === "1"} className="rounded-[4px] border border-[color:var(--line)] bg-white">
+          <details open={searchParams.edit === "1"} className="rounded-2xl border border-[color:var(--line)] bg-white shadow-soft">
             <summary className="cursor-pointer px-5 py-3.5 text-[15px] font-semibold text-charcoal">Edit booking</summary>
             <div className="border-t border-[color:var(--line-soft)] p-5">
               <BookingForm action={editBooking} booking={b} currency={settings.currency} submitLabel="Save changes" />
@@ -107,7 +107,7 @@ export default async function BookingDetail({ params, searchParams }: { params: 
             <p className="mb-4 text-[14px] text-charcoal-soft">Currently <strong className="text-charcoal">{STATUS_LABELS[b.status]}</strong>.</p>
             <div className="grid gap-3">
               {transitions.map((to) => (
-                <form key={to} action={changeStatus} className="grid gap-2 rounded-[3px] border border-[color:var(--line-soft)] p-3">
+                <form key={to} action={changeStatus} className="grid gap-2 rounded-lg border border-[color:var(--line-soft)] p-3">
                   <input type="hidden" name="id" value={b.id} />
                   <input type="hidden" name="to" value={to} />
                   {NOTIFIES.includes(to) && (

@@ -58,7 +58,7 @@ function NavList({ counts, onNavigate }: { counts: { pending: number; needsReply
     <nav aria-label="Admin" className="flex-1 overflow-y-auto px-3 pb-6">
       {GROUPS.map((g) => (
         <div key={g.label} className="mt-6 first:mt-2">
-          <p className="px-3 pb-2 text-[11.5px] font-medium text-ivory/45">{g.label}</p>
+          <p className="px-3 pb-2 text-[11.5px] font-medium text-charcoal-mute">{g.label}</p>
           <ul className="space-y-0.5">
             {g.links.map((l) => {
               const n = l.badge ? counts[l.badge] : 0;
@@ -69,12 +69,12 @@ function NavList({ counts, onNavigate }: { counts: { pending: number; needsReply
                     href={l.href}
                     onClick={onNavigate}
                     aria-current={on ? "page" : undefined}
-                    className={`group flex items-center gap-3 rounded-[4px] px-3 py-2 text-[14px] transition-colors ${on ? "bg-ivory text-forest" : "text-ivory/75 hover:bg-ivory/10 hover:text-ivory"}`}
+                    className={`group flex items-center gap-3 rounded-lg px-3 py-2 text-[14px] transition-colors ${on ? "bg-[#EEF3EF] font-medium text-forest" : "text-charcoal-soft hover:bg-[#F6F7F5] hover:text-charcoal"}`}
                   >
-                    <span className={on ? "text-forest" : "text-ivory/55 group-hover:text-ivory"}><Icon name={l.icon} /></span>
+                    <span className={on ? "text-forest" : "text-charcoal-mute group-hover:text-charcoal-soft"}><Icon name={l.icon} /></span>
                     <span className="flex-1">{l.label}</span>
                     {n > 0 && (
-                      <span className="rounded-full bg-[#E9C46A] px-1.5 text-[11.5px] font-semibold tabular-nums text-forest-deep" aria-label={l.badge === "pending" ? `${n} awaiting confirmation` : `${n} need a reply`}>{n}</span>
+                      <span className="rounded-full bg-[#F6E7B8] px-1.5 text-[11.5px] font-semibold tabular-nums text-forest-deep" aria-label={l.badge === "pending" ? `${n} awaiting confirmation` : `${n} need a reply`}>{n}</span>
                     )}
                   </Link>
                 </li>
@@ -90,10 +90,10 @@ function NavList({ counts, onNavigate }: { counts: { pending: number; needsReply
 function Brand() {
   return (
     <Link href="/admin" className="flex items-center gap-2.5 px-6 py-5" aria-label="Lavish Haven admin home">
-      <Image src="/brand/symbol-light.png" alt="" width={36} height={33} className="h-[28px] w-auto" />
+      <Image src="/brand/symbol.png" alt="" width={36} height={33} className="h-[28px] w-auto" />
       <span className="leading-tight">
-        <span className="block font-display text-[1.1rem] text-ivory">Lavish Haven</span>
-        <span className="block text-[11.5px] text-sand-deep">Hotel management</span>
+        <span className="block font-display text-[1.1rem] text-forest">Lavish Haven</span>
+        <span className="block text-[11.5px] text-charcoal-mute">Hotel management</span>
       </span>
     </Link>
   );
@@ -113,28 +113,28 @@ export function Sidebar({ counts, account }: { counts: { pending: number; needsR
   return (
     <>
       {/* Desktop */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[248px] flex-col bg-forest lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[248px] flex-col border-r border-[color:var(--line)] bg-white lg:flex">
         <Brand />
         <NavList counts={counts} />
-        <div className="border-t border-ivory/10 p-4">{account}</div>
+        <div className="border-t border-[color:var(--line-soft)] p-4">{account}</div>
       </aside>
 
       {/* Phones and tablets */}
-      <button type="button" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="admin-drawer" className="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-[color:var(--line)] bg-white text-forest lg:hidden" aria-label="Open menu">
+      <button type="button" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="admin-drawer" className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[color:var(--line)] bg-white text-forest hover:bg-[#F6F7F5] lg:hidden" aria-label="Open menu">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
       </button>
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-          <button type="button" className="absolute inset-0 bg-forest-deep/50" aria-label="Close menu" onClick={() => setOpen(false)} />
-          <aside id="admin-drawer" className="absolute inset-y-0 left-0 flex w-[272px] max-w-[85vw] flex-col bg-forest shadow-xl">
+          <button type="button" className="absolute inset-0 bg-charcoal/20 backdrop-blur-[2px]" aria-label="Close menu" onClick={() => setOpen(false)} />
+          <aside id="admin-drawer" className="absolute inset-y-0 left-0 flex w-[272px] max-w-[85vw] flex-col bg-white shadow-[0_8px_40px_rgba(16,24,20,0.12)]">
             <div className="flex items-center justify-between pr-3">
               <Brand />
-              <button type="button" onClick={() => setOpen(false)} className="rounded-[4px] p-2 text-ivory/80 hover:bg-ivory/10" aria-label="Close menu">
+              <button type="button" onClick={() => setOpen(false)} className="rounded-lg p-2 text-charcoal-soft hover:bg-[#F6F7F5]" aria-label="Close menu">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
               </button>
             </div>
             <NavList counts={counts} onNavigate={() => setOpen(false)} />
-            <div className="border-t border-ivory/10 p-4">{account}</div>
+            <div className="border-t border-[color:var(--line-soft)] p-4">{account}</div>
           </aside>
         </div>
       )}

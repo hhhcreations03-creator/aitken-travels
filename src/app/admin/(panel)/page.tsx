@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
 function Row({ b, show }: { b: Booking; show: "arrival" | "departure" | "created" | "upcoming" }) {
   return (
     <li>
-      <Link href={`/admin/bookings/${b.id}`} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-[3px] px-2 py-2.5 hover:bg-ivory">
+      <Link href={`/admin/bookings/${b.id}`} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg px-2 py-2.5 hover:bg-[#F7F7F5]">
         <span className="min-w-0">
           <span className="font-medium text-charcoal">{b.guest_name}</span>
           <span className="ml-2 text-[13px] text-charcoal-mute">{b.ref}</span>
@@ -98,7 +98,7 @@ export default async function Dashboard() {
       </div>
 
       {alerts.length > 0 && (
-        <div className="rounded-[6px] border border-[#9B3B2E]/30 bg-[#FBEDEA] px-5 py-4 text-[14px] text-[#7A2E24]">
+        <div className="rounded-2xl border border-[#9B3B2E]/30 bg-[#FBEDEA] px-5 py-4 text-[14px] text-[#7A2E24]">
           <p className="font-medium">{alerts.length === 1 ? "One imported calendar needs attention" : `${alerts.length} imported calendars need attention`}</p>
           <ul className="mt-1.5 space-y-1 text-[13.5px]">
             {alerts.map((a) => (
@@ -140,7 +140,7 @@ export default async function Dashboard() {
             />
           </ChartPanel>
         </div>
-        <section className="rounded-[6px] border border-[color:var(--line)] bg-white p-5">
+        <section className="rounded-2xl border border-[color:var(--line)] bg-white shadow-soft p-5">
           <h2 className="text-[15px] font-semibold text-charcoal">{monthName} so far</h2>
           <p className="mt-0.5 text-[12.5px] text-charcoal-mute">Room revenue from confirmed stays, in {currency}</p>
           <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-5">
@@ -212,7 +212,7 @@ export default async function Dashboard() {
           <ul className="-mx-2">
             {waiting.rows.map((t) => (
               <li key={t.id}>
-                <Link href={`/admin/inbox/${t.id}`} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-[3px] px-2 py-2.5 hover:bg-ivory">
+                <Link href={`/admin/inbox/${t.id}`} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg px-2 py-2.5 hover:bg-[#F7F7F5]">
                   <span className="min-w-0">
                     <span className={`${t.unread ? "font-semibold" : "font-medium"} text-charcoal`}>{t.guest_name || t.guest_email || "Unknown guest"}</span>
                     <span className="ml-2 text-[13px] text-charcoal-mute">{t.subject}</span>

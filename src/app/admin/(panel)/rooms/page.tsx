@@ -17,9 +17,9 @@ export default async function RoomsAdmin() {
         Set how many physical rooms you have of each type. The website never offers more than this on any night. The nightly rate is optional: when set, guests see an estimated total; when blank, they see &ldquo;Rate confirmed by the hotel&rdquo;. Rates are in {settings.currency}.
       </p>
       <form action={saveRoomTypes}>
-        <div className="relative overflow-x-auto rounded-[4px] border border-[color:var(--line)] bg-white">
+        <div className="relative overflow-x-auto rounded-2xl border border-[color:var(--line)] bg-white shadow-soft">
           <table className="block w-full text-left text-[13.5px] md:table md:min-w-[820px]">
-            <thead className="hidden border-b border-[color:var(--line)] bg-[#FAF8F4] text-[12.5px] text-charcoal-soft md:table-header-group">
+            <thead className="hidden border-b border-[color:var(--line)] bg-[#FAFAF9] text-[12.5px] text-charcoal-soft md:table-header-group">
               <tr>
                 <th scope="col" className="px-4 py-2.5 font-medium">Room type</th>
                 <th scope="col" className="px-4 py-2.5 font-medium">Rooms of this type</th>

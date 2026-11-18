@@ -38,7 +38,7 @@ export function ReplyBox({ threadId, subject, guestName, guestEmail, canEmail, r
   ];
 
   return (
-    <div className="rounded-[4px] border border-[color:var(--line)] bg-white">
+    <div className="rounded-2xl border border-[color:var(--line)] bg-white shadow-soft">
       <div role="tablist" aria-label="How to respond" className="flex flex-wrap gap-1 border-b border-[color:var(--line-soft)] px-3 pt-3">
         {tabs.map((t) => (
           <button
@@ -60,7 +60,7 @@ export function ReplyBox({ threadId, subject, guestName, guestEmail, canEmail, r
             <input type="hidden" name="threadId" value={threadId} />
             {returnTo && <input type="hidden" name="returnTo" value={returnTo} />}
             {!emailable && (
-              <p className="rounded-[3px] bg-[#FBF3DF] px-3 py-2 text-[13px] text-[#6B4A0E]">
+              <p className="rounded-lg bg-[#FBF3DF] px-3 py-2 text-[13px] text-[#6B4A0E]">
                 {!guestEmail ? "There's no email address for this guest. Use WhatsApp or a call, then log it." : "Email sending isn't set up yet, so a reply can't go out from here. See Settings."}
               </p>
             )}

@@ -18,7 +18,7 @@ export default async function LoginPage({ searchParams }: { searchParams: { next
         <div className="mb-8 flex justify-center">
           <Image src="/brand/logo.png" alt="The Lavish Haven" width={120} height={143} priority className="h-[110px] w-auto" />
         </div>
-        <div className="rounded-[4px] border border-[color:var(--line)] bg-white p-7">
+        <div className="rounded-2xl border border-[color:var(--line)] bg-white shadow-soft p-7">
           <h1 className="font-display text-[1.6rem] text-forest">Bookings admin</h1>
           <p className="mt-1 text-[14px] text-charcoal-soft">Sign in to manage reservations.</p>
           <div className="mt-5">
