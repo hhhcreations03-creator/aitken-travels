@@ -12,6 +12,7 @@ import { ROOMS } from "@/lib/rooms";
 import { GALLERY } from "@/lib/gallery";
 import { MAPS_LINK, SITE, whatsappUrl } from "@/lib/site";
 import { NEARBY } from "@/lib/nearby";
+import { NIGHTLIFE } from "@/lib/nightlife";
 import { pageMeta } from "@/lib/seo";
 import { SunMark, TideLine } from "@/components/Motifs";
 import { Faq } from "@/components/Faq";
@@ -31,7 +32,7 @@ const FAQ: Array<[string, string]> = [
   ["Where is The Lavish Haven?", `At ${SITE.address.street}, ${SITE.address.locality} ${SITE.address.postalCode}, on Sri Lanka's south coast between Galle and Weligama.`],
   ["How far is the hotel from the beach?", "Kabalana Beach, Ahangama's best-known surf break, is about two minutes' walk from the hotel."],
   ["Is breakfast included?", "Yes. Breakfast is complimentary for every guest. Choose from Sri Lankan, Indian, English and lighter dishes, each cooked to order by our professional chef and served with a seasonal fruit platter, a fresh juice or king coconut, and Ceylon tea or coffee. Our head chef also comes out to the tables to ask how you enjoyed it."],
-  ["What kinds of rooms are there?", "23 rooms and suites across twelve room types: king rooms with a patio or balcony, family suites, and a two-bedroom suite. Every room is appointed to luxury standards, with air conditioning, Wi-Fi, a walk-in shower and its own outdoor space."],
+  ["What kinds of rooms are there?", "23 rooms and suites across seven room types: king rooms with a patio or balcony, family suites, and a two-bedroom suite. Every room is appointed to luxury standards, with air conditioning, Wi-Fi, a walk-in shower and its own outdoor space."],
   ["How do I book?", "Choose your dates on our booking page and send a request. Our team confirms availability and your rate personally. No payment is taken online."],
   ["What makes The Lavish Haven a luxury boutique hotel?", "With 23 rooms and suites around a single pool, the house stays small and personal. Rooms are finished with polished concrete, teak doors, crisp white linen and a walk-in shower, and every one opens onto its own patio or balcony among the palms."],
   ["Does the hotel have its own restaurant?", "Yes. The Lavish Haven has an open-air restaurant beside the pool. It serves a complimentary breakfast, cooked to order, for every guest, and our all-day menu with lunch and dinner is coming soon."],
@@ -58,7 +59,7 @@ const DAY: Array<{ href: string; image: string; alt: string; phase?: "midday" | 
   { href: "/gallery", image: "/images/property/pool-evening.webp", alt: "The courtyard and pool in the blue hour", kicker: "Gallery", title: "See the house", line: "The rooms, the pool and the coast, just as they'll be waiting for you.", cta: "Open the gallery" },
 ];
 
-const FEATURED = ["superior-king-balcony-garden-pool-view", "family-suite-patio", "two-bedroom-suite"];
+const FEATURED = ["deluxe-king-patio-pool-view", "deluxe-family-studio-two-balconies", "family-suite-balcony-pool-garden-views"];
 
 export default function HomePage() {
   const featured = FEATURED.map((s) => ROOMS.find((r) => r.slug === s)!).filter(Boolean);
@@ -251,6 +252,32 @@ export default function HomePage() {
                     <span className="mt-1 block text-[13px] uppercase tracking-[0.08em] text-charcoal-soft">{p.kind}</span>
                   </dt>
                   <dd className="body mt-3">{p.story}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </Section>
+
+        {/* Party nights */}
+        <Section tone="deep">
+          <div className="grid gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <p className="flex items-center gap-3 font-display text-[1.1rem] italic text-olive-deep"><SunMark phase="night" />Party nights</p>
+              <h2 className="display-lg mt-3 text-forest">Where Ahangama parties, night by night</h2>
+              <p className="lede mt-5">The south coast&rsquo;s party scene is on our doorstep, and every night of the week one of these bars and clubs is where the party is, from karaoke at Ivy to Saturday&rsquo;s jungle party at Secret Pearl. Our team will call you a tuk-tuk there and back.</p>
+              <p className="body mt-5">Party nights shift with the season, so ask us what&rsquo;s on before you head out.</p>
+              <a href={whatsappUrl("Hello The Lavish Haven, where's the party tonight? Could you arrange a tuk-tuk?")} target="_blank" rel="noopener noreferrer" className="btn-outline mt-8">Where&rsquo;s the party tonight?</a>
+            </div>
+            <dl className="grid content-start gap-x-8 gap-y-7 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-4">
+              {NIGHTLIFE.map((n) => (
+                <div key={n.day} className="rule-soft pt-4">
+                  <dt className="text-[13px] uppercase tracking-[0.08em] text-charcoal-soft">{n.day}</dt>
+                  {n.venues.map((v) => (
+                    <dd key={v.name} className="mt-2.5">
+                      <span className="font-display text-[1.25rem] text-forest">{v.name}</span>
+                      {(v.place || v.note) && <span className="block text-[14px] text-charcoal-soft">{[v.note, v.place].filter(Boolean).join(", ")}</span>}
+                    </dd>
+                  ))}
                 </div>
               ))}
             </dl>

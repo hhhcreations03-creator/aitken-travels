@@ -4,9 +4,9 @@ export const SITE = {
   tagline: "A refined coastal escape in Ahangama",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.thelavishhaven.com",
   email: "hello@thelavishhaven.com",
-  whatsappE164: "+94764832968",
-  whatsappDisplay: "+94 76 483 2968",
-  whatsappDigits: "94764832968",
+  whatsappE164: "+94764832988",
+  whatsappDisplay: "+94 76 483 2988",
+  whatsappDigits: "94764832988",
   address: {
     street: "166/2 Welhengoda Road",
     locality: "Ahangama",

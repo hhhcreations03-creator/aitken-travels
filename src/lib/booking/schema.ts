@@ -185,6 +185,8 @@ export function ensureSchema(): Promise<void> {
           [room.slug, defaultMaxGuests(room.beds), i]
         );
       }
+      // Room types dropped from src/lib/rooms.ts keep their row for old bookings, but stop being offered.
+      await d.query(`UPDATE room_types SET active = false WHERE active AND NOT (slug = ANY($1::text[]))`, [ROOMS.map((r) => r.slug)]);
     })().catch((e) => {
       ready = null;
       throw e;
